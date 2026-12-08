@@ -1,35 +1,555 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>A. L. H. S. Liayanage | Portfolio</title>
+    <title>A. L. H. S. Liayanage | ICT Undergraduate</title>
 
     <link rel="stylesheet" href="style.css">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
+
 <body>
 
+    <!-- Navbar -->
     <header>
-        <h1>A. L. H. S. Liayanage</h1>
-        <p>ICT Undergraduate</p>
+        <nav class="navbar">
+            <a href="#home" class="logo">My Portfolio</a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#education">Education</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#cv">CV</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div class="menu-icon" id="menuIcon">&#9776;</div>
+        </nav>
     </header>
 
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#about">About</a>
-        <a href="#skills">Skills</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-    </nav>
+    <!-- Home Section -->
+    <section class="home" id="home">
 
-    <main>
-        <section id="home">
-            <h2>Welcome to My Portfolio</h2>
-            <p>This is my personal portfolio website.</p>
-        </section>
-    </main>
+        <div class="home-content">
+            <p class="welcome">WELCOME TO MY PORTFOLIO</p>
+
+            <h1>
+                Hi, I'm <span>A. L. H. S. Liayanage</span>
+            </h1>
+
+            <h2>ICT Undergraduate</h2>
+
+            <p class="home-description">
+                I am a motivated ICT undergraduate passionate about
+                Information Technology, Software Development, and Web Development.
+                I enjoy learning new technologies and creating innovative
+                digital solutions.
+            </p>
+
+            <div class="home-buttons">
+                <a href="#projects" class="btn">View My Projects</a>
+                <a href="#contact" class="btn btn-outline">Contact Me</a>
+            </div>
+        </div>
+
+        <div class="home-image">
+            <img src="images/profile.png" alt="My Profile Image">
+        </div>
+
+    </section>
+
+    <!-- About Section -->
+    <section class="about section" id="about">
+
+        <div class="section-title">
+            <p>GET TO KNOW ME</p>
+            <h2>About <span>Me</span></h2>
+        </div>
+
+        <div class="about-container">
+
+            <div class="about-image">
+                <img src="images/profile.png" alt="About Me">
+            </div>
+
+            <div class="about-content">
+                <h3>Who Am I?</h3>
+
+                <p>
+                    I am a dedicated and enthusiastic ICT undergraduate
+                    with a strong interest in Information Technology,
+                    Software Development, and Web Development.
+                </p>
+
+                <p>
+                    I have basic knowledge of Java, HTML, CSS, JavaScript,
+                    and SQL database management. I am eager to improve
+                    my technical skills and learn new technologies.
+                </p>
+
+                <p>
+                    I am responsible, hardworking, adaptable, and possess
+                    good communication and teamwork skills. My career goal
+                    is to become a skilled IT professional and contribute
+                    to technology-based projects.
+                </p>
+
+                <div class="about-details">
+                    <p><strong>Name:</strong> A. L. H. S. Liayanage</p>
+                    <p><strong>Title:</strong> ICT Undergraduate</p>
+                    <p><strong>Interest:</strong> Web Development</p>
+                    <p><strong>Languages:</strong> Sinhala, English</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Education Section -->
+    <section class="education section" id="education">
+
+        <div class="section-title">
+            <p>MY ACADEMIC JOURNEY</p>
+            <h2>My <span>Education</span></h2>
+        </div>
+
+        <div class="education-container">
+
+            <div class="education-card">
+                <div class="education-icon">🎓</div>
+
+                <h3>ICT Undergraduate</h3>
+
+                <h4>Higher Education</h4>
+
+                <p>
+                    Currently pursuing studies in Information and
+                    Communication Technology.
+                </p>
+
+                <span class="education-date">Present</span>
+            </div>
+
+            <!-- G.C.E. O/L -->
+<div class="education-card">
+
+    <div class="education-icon">🎓</div>
+
+    <h3>G.C.E. O/L</h3>
+    <h4>Ordinary Level Examination</h4>
+
+    <p>Sri Sumangala National college</p>
+
+    <span class="education-date">2020(2021)</span>
+
+    <details class="education-details">
+
+        <summary>View Results</summary>
+
+        <div class="exam-results">
+
+            <h4>O/L Examination Results</h4>
+
+            <p>Mathematics : A</p>
+            <p>Science     : C</p>
+            <p>English     : C</p>
+            <p>Sinhala     : A</p>
+            <p>History     : B</p>
+            <p>Buddism     : A</p>
+            <p>ICT         : B</p>
+            <p>Dancing(Indigenous)   : A</p>
+            <p>Tamil(Second Language): C</p>
+
+        </div>
+
+    </details>
+
+</div>
+
+
+<!-- G.C.E. A/L -->
+<div class="education-card">
+
+    <div class="education-icon">🎓</div>
+
+    <h3>G.C.E. A/L</h3>
+    <h4>Advanced Level Examination</h4>
+
+    <p>Sri Sumangala Nationl College</p>
+
+    <span class="education-date">2023(2024)</span>
+
+    <details class="education-details">
+
+        <summary>View Results</summary>
+
+        <div class="exam-results">
+
+            <h4>A/L Examination Results</h4>
+
+            <p>Stream : Technology</p>
+            <p>Engineering Technology : C</p>
+            <p>Science for Technology : C</p>
+            <p>ICT : C</p>
+            <p>General English : C</p>
+
+        </div>
+
+    </details>
+
+</div>
+
+    </section>
+
+    <!-- Skills Section -->
+    <section class="skills section" id="skills">
+
+        <div class="section-title">
+            <p>MY TECHNICAL ABILITIES</p>
+            <h2>My <span>Skills</span></h2>
+        </div>
+
+        <div class="skills-container">
+
+            <div class="skill-card">
+                <div class="skill-info">
+                    <h3>HTML</h3>
+                    <span>85%</span>
+                </div>
+
+                <div class="skill-bar">
+                    <div class="skill-progress html"></div>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-info">
+                    <h3>CSS</h3>
+                    <span>75%</span>
+                </div>
+
+                <div class="skill-bar">
+                    <div class="skill-progress css"></div>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-info">
+                    <h3>JavaScript</h3>
+                    <span>60%</span>
+                </div>
+
+                <div class="skill-bar">
+                    <div class="skill-progress javascript"></div>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-info">
+                    <h3>Java</h3>
+                    <span>65%</span>
+                </div>
+
+                <div class="skill-bar">
+                    <div class="skill-progress java"></div>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-info">
+                    <h3>SQL</h3>
+                    <span>60%</span>
+                </div>
+
+                <div class="skill-bar">
+                    <div class="skill-progress sql"></div>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <div class="skill-info">
+                    <h3>UI/UX Design - Figma</h3>
+                    <span>70%</span>
+                </div>
+
+                <div class="skill-bar">
+                    <div class="skill-progress figma"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="soft-skills">
+            <h3>Soft Skills</h3>
+
+            <div class="soft-skill-list">
+                <span>Communication</span>
+                <span>Teamwork</span>
+                <span>Problem Solving</span>
+                <span>Time Management</span>
+                <span>Adaptability</span>
+                <span>Creativity</span>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects section" id="projects">
+
+        <div class="section-title">
+            <p>WHAT I HAVE CREATED</p>
+            <h2>My <span>Projects</span></h2>
+        </div>
+
+        <div class="projects-container">
+
+            <div class="project-card">
+
+                <div class="project-icon">🌦️</div>
+
+                <h3>Weather Information Website</h3>
+
+                <p>
+                    A responsive website that provides weather information
+                    using HTML, CSS, JavaScript, and a weather API.
+                </p>
+
+                <div class="project-technologies">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
+                </div>
+
+                <a href="#" class="project-link">View Project</a>
+
+            </div>
+
+            <div class="project-card">
+
+                <div class="project-icon">🎓</div>
+
+                <h3>LearnHub Online Course Website</h3>
+
+                <p>
+                    An online learning platform concept where users
+                    can explore courses and improve their knowledge.
+                </p>
+
+                <div class="project-technologies">
+                    <span>HTML</span>
+                    <span>CSS</span>
+                    <span>JavaScript</span>
+                </div>
+
+                <a href="#" class="project-link">View Project</a>
+
+            </div>
+
+            <div class="project-card">
+
+                <div class="project-icon">🛒</div>
+
+                <h3>Fresh Cart Supermarket</h3>
+
+                <p>
+                    A supermarket website UI/UX design created using
+                    Figma, focusing on user-friendly navigation
+                    and attractive design.
+                </p>
+
+                <div class="project-technologies">
+                    <span>Figma</span>
+                    <span>UI/UX</span>
+                    <span>Prototyping</span>
+                </div>
+
+                <a href="#" class="project-link">View Project</a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience section" id="experience">
+
+        <div class="section-title">
+            <p>MY PROFESSIONAL JOURNEY</p>
+            <h2>My <span>Experience</span></h2>
+        </div>
+
+        <div class="experience-container">
+
+            <div class="experience-card">
+
+                <div class="experience-icon">💻</div>
+
+                <h3>Academic Projects</h3>
+
+                <h4>ICT Undergraduate</h4>
+
+                <p>
+                    Developed academic and personal projects using
+                    HTML, CSS, JavaScript, Java, and SQL.
+                    Gained experience in web development,
+                    database management, and problem solving.
+                </p>
+
+            </div>
+
+            <div class="experience-card">
+
+                <div class="experience-icon">🎨</div>
+
+                <h3>UI/UX Design Practice</h3>
+
+                <h4>Figma</h4>
+
+                <p>
+                    Designed website interfaces and prototypes
+                    including supermarket and e-commerce concepts.
+                    Practiced user-friendly layouts and visual design.
+                </p>
+
+            </div>
+
+        </div>
+
+        <p class="experience-note">
+            Currently seeking opportunities to gain professional
+            experience and develop my IT skills.
+        </p>
+
+    </section>
+
+    <!-- CV Section -->
+    <section class="cv section" id="cv">
+
+        <div class="section-title">
+            <p>MY RESUME</p>
+            <h2>My <span>CV</span></h2>
+        </div>
+
+        <div class="cv-container">
+
+            <div class="cv-icon">📄</div>
+
+            <h3>Download My CV</h3>
+
+            <p>
+                Explore my educational qualifications, technical skills,
+                projects, and professional information.
+            </p>
+
+            <a href="cv.pdf" download class="btn">
+                Download CV
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact section" id="contact">
+
+        <div class="section-title">
+            <p>GET IN TOUCH</p>
+            <h2>Contact <span>Me</span></h2>
+        </div>
+
+        <div class="contact-container">
+
+            <div class="contact-info">
+
+                <h3>Let's Connect!</h3>
+
+                <p>
+                    Feel free to contact me for academic collaborations,
+                    project opportunities, or professional inquiries.
+                </p>
+
+                <div class="contact-item">
+                    <span>📧</span>
+                    <div>
+                        <h4>Email</h4>
+                        <p>liyanage.shakya1924@gmail.com</p>
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <span>🔗</span>
+                
+                    <div>
+                        <h4>LinkedIn</h4>
+                
+                        <a href="https://www.linkedin.com/in/shakya-liyanage-995945365/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            View My LinkedIn Profile
+                        </a>
+                
+                    </div>
+                </div>
+
+                <div class="contact-item">
+                    <span>🐙</span>
+                    <div>
+                        <h4>GitHub</h4>
+                        <p>github.com/your-username</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <form class="contact-form" id="contactForm">
+
+                <input type="text" id="name"
+                    placeholder="Your Name" required>
+
+                <input type="email" id="email"
+                    placeholder="Your Email" required>
+
+                <input type="text" id="subject"
+                    placeholder="Subject" required>
+
+                <textarea id="message"
+                    placeholder="Your Message"
+                    rows="5" required></textarea>
+
+                <button type="submit" class="btn">
+                    Send Message
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+
+        <p>
+            © 2026 A. L. H. S. Liayanage.
+            All Rights Reserved.
+        </p>
+
+        <p>Designed with ❤️ using HTML, CSS & JavaScript</p>
+
+        <a href="#home" class="back-to-top">↑</a>
+
+    </footer>
 
     <script src="script.js"></script>
 
