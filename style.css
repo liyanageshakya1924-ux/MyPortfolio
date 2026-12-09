@@ -1162,3 +1162,32 @@ header {
     }
 
 }
+
+/* Day 08 - CV Improvements */
+
+.cv-container {
+    background: #0f1b32;
+    border: 1px solid #162440;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.cv-container h3 {
+    color: #f8fafc;
+}
+
+.cv-container p {
+    color: #94a3b8;
+}
+
+.cv-icon {
+    font-size: 65px;
+    color: #38bdf8;
+}
+
+.cv-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
