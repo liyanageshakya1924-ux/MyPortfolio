@@ -3,15 +3,21 @@
 const menuIcon = document.getElementById("menuIcon");
 const navLinks = document.getElementById("navLinks");
 
-menuIcon.addEventListener("click", function () {
-    navLinks.classList.toggle("active");
+if (menuIcon && navLinks) {
 
-    if (navLinks.classList.contains("active")) {
-        menuIcon.innerHTML = "&times;";
-    } else {
-        menuIcon.innerHTML = "&#9776;";
-    }
-});
+    menuIcon.addEventListener("click", function () {
+
+        navLinks.classList.toggle("active");
+
+        if (navLinks.classList.contains("active")) {
+            menuIcon.innerHTML = "&times;";
+        } else {
+            menuIcon.innerHTML = "&#9776;";
+        }
+
+    });
+
+}
 
 
 // Close Menu When Clicking a Navigation Link
@@ -19,45 +25,127 @@ menuIcon.addEventListener("click", function () {
 const navItems = document.querySelectorAll(".nav-links a");
 
 navItems.forEach(function (item) {
+
     item.addEventListener("click", function () {
-        navLinks.classList.remove("active");
-        menuIcon.innerHTML = "&#9776;";
+
+        if (navLinks && menuIcon) {
+            navLinks.classList.remove("active");
+            menuIcon.innerHTML = "&#9776;";
+        }
+
     });
+
 });
 
 
-// Contact Form
+// ========================================
+// Improved Contact Form
+// ========================================
 
 const contactForm = document.getElementById("contactForm");
 
-contactForm.addEventListener("submit", function (event) {
-    event.preventDefault();
+if (contactForm) {
 
-    const name = document.getElementById("name").value;
-    const email = document.getElementById("email").value;
-    const subject = document.getElementById("subject").value;
-    const message = document.getElementById("message").value;
+    contactForm.addEventListener("submit", function (event) {
 
-    const mailtoLink =
-        "mailto:your-email@gmail.com" +
-        "?subject=" + encodeURIComponent(subject) +
-        "&body=" + encodeURIComponent(
-            "Name: " + name +
-            "\nEmail: " + email +
-            "\n\nMessage: " + message
+        event.preventDefault();
+
+        const name = document.getElementById("name").value.trim();
+
+        const email = document.getElementById("email").value.trim();
+
+        const subject = document.getElementById("subject").value.trim();
+
+        const message = document.getElementById("message").value.trim();
+
+        const formStatus = document.getElementById("formStatus");
+
+        function showStatus(text, color) {
+
+            if (formStatus) {
+                formStatus.textContent = text;
+                formStatus.style.color = color;
+            } else {
+                alert(text);
+            }
+
+        }
+
+
+        // Check Empty Fields
+
+        if (name === "" || email === "" ||
+            subject === "" || message === "") {
+
+            showStatus(
+                "Please fill in all the fields.",
+                "#f87171"
+            );
+
+            return;
+        }
+
+
+        // Email Validation
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if (!emailPattern.test(email)) {
+
+            showStatus(
+                "Please enter a valid email address.",
+                "#f87171"
+            );
+
+            return;
+        }
+
+
+        // Portfolio Email Address
+
+        const receiverEmail = "liyanage.shakya1924@gmail.com";
+
+        if (receiverEmail === "liyanage.shakya1924@gmail.com") {
+
+            showStatus(
+                "Please configure the portfolio email address.",
+                "#f87171"
+            );
+
+            return;
+        }
+
+
+        // Create Email Message
+
+        const mailtoLink =
+            "mailto:" + receiverEmail +
+            "?subject=" + encodeURIComponent(subject) +
+            "&body=" + encodeURIComponent(
+                "Name: " + name +
+                "\nEmail: " + email +
+                "\n\nMessage: " + message
+            );
+
+
+        // Open Email Application
+
+        window.location.href = mailtoLink;
+
+        showStatus(
+            "Please complete sending in your email application.",
+            "#38bdf8"
         );
 
-    window.location.href = mailtoLink;
+    });
 
-    alert("Your email application will open to send the message!");
-
-    contactForm.reset();
-});
+}
 
 
 // Active Navigation Link on Scroll
 
 const sections = document.querySelectorAll("section");
+
 const navigationLinks = document.querySelectorAll(".nav-links a");
 
 window.addEventListener("scroll", function () {
@@ -67,13 +155,16 @@ window.addEventListener("scroll", function () {
     sections.forEach(function (section) {
 
         const sectionTop = section.offsetTop - 150;
+
         const sectionHeight = section.offsetHeight;
 
         if (
             window.scrollY >= sectionTop &&
             window.scrollY < sectionTop + sectionHeight
         ) {
+
             currentSection = section.getAttribute("id");
+
         }
 
     });
@@ -83,7 +174,9 @@ window.addEventListener("scroll", function () {
         link.classList.remove("active");
 
         if (link.getAttribute("href") === "#" + currentSection) {
+
             link.classList.add("active");
+
         }
 
     });
