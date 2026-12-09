@@ -1053,3 +1053,36 @@ header {
     color: #ffffff;
     text-decoration: underline;
 }
+
+/* Day 07 - Experience Improvements */
+
+.experience-card {
+    background: #0f1b32;
+    border-left: 5px solid #38bdf8;
+    border-radius: 15px;
+    padding: 30px;
+    transition: 0.3s;
+}
+
+.experience-card:hover {
+    transform: translateY(-8px);
+    background: #162440;
+    box-shadow: 0 10px 30px rgba(56, 189, 248, 0.15);
+}
+
+.experience-card h3 {
+    color: #f8fafc;
+}
+
+.experience-card h4 {
+    color: #38bdf8;
+}
+
+.experience-card p {
+    color: #94a3b8;
+}
+
+.experience-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
