@@ -1762,3 +1762,120 @@ img {
 .certificate-card {
     overflow-wrap: anywhere;
 }
+
+/* Personal Portfolio Logo */
+
+.navbar .logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    flex-shrink: 0;
+
+    margin-left: -60px;
+    gap: 0px;
+}
+
+.navbar .logo-img {
+    width: 65px;
+    height: 65px;
+    object-fit: contain;
+    display: block;
+    background: transparent;
+    border: none;
+    transition: transform 0.3s ease;
+}
+
+.navbar .logo-img:hover {
+    transform: scale(1.08);
+}
+
+/* Mobile Logo Size */
+
+@media (max-width: 768px) {
+
+    .navbar .logo-img {
+        width: 45px;
+        height: 45px;
+    }
+
+}
+
+@media (max-width: 768px) {
+    .navbar .logo {
+        margin-left: 0;
+    }
+}
+
+/* Golden Italic Logo Name */
+
+/* Golden Signature Name */
+
+/* Golden Handwritten Signature */
+
+.logo-name {
+    font-family: 'Dancing Script', cursive;
+    font-size: 25px;
+    font-weight: 500;
+    font-style: normal;
+
+    color: #d4af37;
+
+    background: linear-gradient(
+        135deg,
+        #b8860b,
+        #fff1b8,
+        #d4af37,
+        #f5d76e
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+
+    white-space: nowrap;
+
+    position: relative;
+    top: 15px;
+
+    line-height: 1.5;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 768px) {
+
+    .navbar .logo {
+        margin-left: 0;
+        gap: 5px;
+    }
+
+    .logo-name {
+        font-size: 10px;
+    }
+
+}
+
+/* Center Last Two Certificate Cards */
+
+@media (min-width: 1025px) {
+
+    .certificates-container {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 25px;
+    }
+
+    .certificate-card {
+        grid-column: span 2;
+    }
+
+    .certificate-card:nth-child(4) {
+        grid-column: 2 / span 2;
+    }
+
+    .certificate-card:nth-child(5) {
+        grid-column: 4 / span 2;
+    }
+
+}
