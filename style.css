@@ -1599,3 +1599,44 @@ section[id] {
     }
 
 }
+
+/* =====================================
+   DAY 12 - JAVASCRIPT ANIMATIONS
+===================================== */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(25px);
+    transition: opacity 0.7s ease,
+                transform 0.7s ease;
+}
+
+.reveal.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.nav-links a.active {
+    color: #38bdf8;
+}
+
+#formStatus {
+    font-size: 14px;
+    font-weight: 500;
+    margin-top: 12px;
+    line-height: 1.6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+}

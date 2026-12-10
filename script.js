@@ -1,184 +1,303 @@
-// Mobile Navigation Menu
+/* =====================================
+   DAY 12 - JAVASCRIPT INTERACTIONS
+===================================== */
 
-const menuIcon = document.getElementById("menuIcon");
-const navLinks = document.getElementById("navLinks");
-
-if (menuIcon && navLinks) {
-
-    menuIcon.addEventListener("click", function () {
-
-        navLinks.classList.toggle("active");
-
-        if (navLinks.classList.contains("active")) {
-            menuIcon.innerHTML = "&times;";
-        } else {
-            menuIcon.innerHTML = "&#9776;";
-        }
-
-    });
-
-}
+document.addEventListener("DOMContentLoaded", function () {
 
 
-// Close Menu When Clicking a Navigation Link
+    // Mobile Navigation Menu
 
-const navItems = document.querySelectorAll(".nav-links a");
+    const menuIcon = document.getElementById("menuIcon");
 
-navItems.forEach(function (item) {
+    const navLinks = document.getElementById("navLinks");
 
-    item.addEventListener("click", function () {
-
-        if (navLinks && menuIcon) {
-            navLinks.classList.remove("active");
-            menuIcon.innerHTML = "&#9776;";
-        }
-
-    });
-
-});
+    const navItems = document.querySelectorAll(".nav-links a");
 
 
-// ========================================
-// Improved Contact Form
-// ========================================
+    if (menuIcon && navLinks) {
 
-const contactForm = document.getElementById("contactForm");
+        menuIcon.addEventListener("click", function () {
 
-if (contactForm) {
+            navLinks.classList.toggle("active");
 
-    contactForm.addEventListener("submit", function (event) {
+            const isOpen = navLinks.classList.contains("active");
 
-        event.preventDefault();
+            menuIcon.innerHTML = isOpen ? "&times;" : "&#9776;";
 
-        const name = document.getElementById("name").value.trim();
+            menuIcon.setAttribute("aria-expanded", isOpen);
 
-        const email = document.getElementById("email").value.trim();
+        });
 
-        const subject = document.getElementById("subject").value.trim();
 
-        const message = document.getElementById("message").value.trim();
+        // Close Menu After Clicking a Link
 
-        const formStatus = document.getElementById("formStatus");
+        navItems.forEach(function (item) {
 
-        function showStatus(text, color) {
+            item.addEventListener("click", function () {
 
-            if (formStatus) {
-                formStatus.textContent = text;
-                formStatus.style.color = color;
-            } else {
-                alert(text);
+                navLinks.classList.remove("active");
+
+                menuIcon.innerHTML = "&#9776;";
+
+                menuIcon.setAttribute("aria-expanded", "false");
+
+            });
+
+        });
+
+
+        // Close Menu When Clicking Outside
+
+        document.addEventListener("click", function (event) {
+
+            if (
+                !navLinks.contains(event.target) &&
+                !menuIcon.contains(event.target)
+            ) {
+
+                navLinks.classList.remove("active");
+
+                menuIcon.innerHTML = "&#9776;";
+
+                menuIcon.setAttribute("aria-expanded", "false");
+
             }
 
-        }
+        });
+
+    }
 
 
-        // Check Empty Fields
 
-        if (name === "" || email === "" ||
-            subject === "" || message === "") {
+    // Active Navigation Link on Scroll
 
-            showStatus(
-                "Please fill in all the fields.",
-                "#f87171"
+    const sections = document.querySelectorAll("section[id]");
+
+    function updateActiveNavigation() {
+
+        let currentSection = "";
+
+        sections.forEach(function (section) {
+
+            const sectionTop = section.offsetTop - 150;
+
+            if (window.scrollY >= sectionTop) {
+
+                currentSection = section.id;
+
+            }
+
+        });
+
+        navItems.forEach(function (link) {
+
+            link.classList.toggle(
+                "active",
+                link.getAttribute("href") === "#" + currentSection
             );
 
-            return;
+        });
+
+    }
+
+    window.addEventListener("scroll", updateActiveNavigation);
+
+    updateActiveNavigation();
+
+
+
+    // Contact Form Validation
+
+    const contactForm = document.getElementById("contactForm");
+
+    const formStatus = document.getElementById("formStatus");
+
+
+    function showStatus(message, color) {
+
+        if (formStatus) {
+
+            formStatus.textContent = message;
+
+            formStatus.style.color = color;
+
+        } else {
+
+            alert(message);
+
         }
 
-
-        // Email Validation
-
-        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-        if (!emailPattern.test(email)) {
-
-            showStatus(
-                "Please enter a valid email address.",
-                "#f87171"
-            );
-
-            return;
-        }
+    }
 
 
-        // Portfolio Email Address
+    if (contactForm) {
 
-        const receiverEmail = "liyanage.shakya1924@gmail.com";
+        contactForm.addEventListener("submit", function (event) {
 
-        if (receiverEmail === "liyanage.shakya1924@gmail.com") {
+            event.preventDefault();
 
-            showStatus(
-                "Please configure the portfolio email address.",
-                "#f87171"
-            );
+            const name = document.getElementById("name").value.trim();
 
-            return;
-        }
+            const email = document.getElementById("email").value.trim();
+
+            const subject = document.getElementById("subject").value.trim();
+
+            const message = document.getElementById("message").value.trim();
 
 
-        // Create Email Message
+            // Empty Field Validation
 
-        const mailtoLink =
-            "mailto:" + receiverEmail +
-            "?subject=" + encodeURIComponent(subject) +
-            "&body=" + encodeURIComponent(
+            if (!name || !email || !subject || !message) {
+
+                showStatus(
+                    "Please complete all fields.",
+                    "#f87171"
+                );
+
+                return;
+
+            }
+
+
+            // Email Validation
+
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+            if (!emailPattern.test(email)) {
+
+                showStatus(
+                    "Please enter a valid email address.",
+                    "#f87171"
+                );
+
+                return;
+
+            }
+
+
+            // Portfolio Email Address
+
+            const receiverEmail = "liyanage.shakya1924@gmail.com";
+
+
+            // Create Email Body
+
+            const emailBody =
                 "Name: " + name +
                 "\nEmail: " + email +
-                "\n\nMessage: " + message
+                "\n\nMessage: " + message;
+
+
+            // Open Gmail Compose Window
+
+            const gmailLink =
+                "https://mail.google.com/mail/?view=cm&fs=1" +
+                "&to=" + encodeURIComponent(receiverEmail) +
+                "&su=" + encodeURIComponent(subject) +
+                "&body=" + encodeURIComponent(emailBody);
+
+
+            window.open(gmailLink, "_blank", "noopener,noreferrer");
+
+
+            showStatus(
+                "Please complete sending your message in Gmail.",
+                "#38bdf8"
             );
 
+        });
 
-        // Open Email Application
+    }
 
-        window.location.href = mailtoLink;
 
-        showStatus(
-            "Please complete sending in your email application.",
-            "#38bdf8"
+
+    // Scroll Reveal Animation
+
+    const revealElements = document.querySelectorAll(
+
+        ".section-title, " +
+        ".education-card, " +
+        ".skill-card, " +
+        ".project-card, " +
+        ".experience-card, " +
+        ".certificate-card, " +
+        ".cv-container, " +
+        ".about-container, " +
+        ".contact-container"
+
+    );
+
+
+    const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+
+    if ("IntersectionObserver" in window && !reduceMotion) {
+
+        const observer = new IntersectionObserver(
+
+            function (entries) {
+
+                entries.forEach(function (entry) {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("show");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            },
+
+            {
+                threshold: 0.1
+            }
+
         );
 
-    });
 
-}
+        revealElements.forEach(function (element) {
+
+            element.classList.add("reveal");
+
+            observer.observe(element);
+
+        });
+
+    }
 
 
-// Active Navigation Link on Scroll
 
-const sections = document.querySelectorAll("section");
+    // Back to Top Button
 
-const navigationLinks = document.querySelectorAll(".nav-links a");
+    const backToTop = document.querySelector(".back-to-top");
 
-window.addEventListener("scroll", function () {
 
-    let currentSection = "";
+    if (backToTop) {
 
-    sections.forEach(function (section) {
+        backToTop.addEventListener("click", function (event) {
 
-        const sectionTop = section.offsetTop - 150;
+            event.preventDefault();
 
-        const sectionHeight = section.offsetHeight;
+            window.scrollTo({
 
-        if (
-            window.scrollY >= sectionTop &&
-            window.scrollY < sectionTop + sectionHeight
-        ) {
+                top: 0,
 
-            currentSection = section.getAttribute("id");
+                behavior: reduceMotion ? "auto" : "smooth"
 
-        }
+            });
 
-    });
+        });
 
-    navigationLinks.forEach(function (link) {
+    }
 
-        link.classList.remove("active");
 
-        if (link.getAttribute("href") === "#" + currentSection) {
+    // Website Loaded
 
-            link.classList.add("active");
-
-        }
-
-    });
+    console.log("Portfolio website loaded successfully.");
 
 });
