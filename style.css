@@ -1640,3 +1640,125 @@ section[id] {
     }
 
 }
+
+/* =====================================
+   DAY 13 - BUG FIXES & ACCESSIBILITY
+===================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+
+/* Navigation Button Fix */
+
+.menu-icon {
+    background: transparent;
+    border: none;
+    color: #ffffff;
+    padding: 5px;
+}
+
+
+/* Keyboard Accessibility */
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+summary:focus-visible {
+
+    outline: 2px solid #38bdf8;
+    outline-offset: 4px;
+
+}
+
+
+/* Education Card Layout */
+
+.education-container {
+    align-items: stretch;
+}
+
+.education-card {
+    width: 100%;
+    min-width: 0;
+}
+
+
+/* Examination Results */
+
+.education-details {
+    margin-top: 20px;
+}
+
+.education-details summary {
+    cursor: pointer;
+}
+
+.exam-results {
+    margin-top: 15px;
+    line-height: 1.8;
+}
+
+
+/* Certificate Layout Fix */
+
+.certificates-container {
+    align-items: stretch;
+    grid-auto-rows: 1fr;
+}
+
+.certificate-card {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-width: 0;
+}
+
+.certificate-buttons {
+    margin-top: auto;
+}
+
+
+/* Contact Link Fix */
+
+.contact-info a {
+    overflow-wrap: anywhere;
+}
+
+
+/* Back to Top Button Fix */
+
+.back-to-top {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    width: 50px;
+    height: 50px;
+
+    padding: 0;
+
+    border-radius: 50%;
+
+    line-height: 1;
+    text-decoration: none;
+}
+
+
+/* Image Layout Fix */
+
+img {
+    max-width: 100%;
+}
+
+
+/* Prevent Long Text Overflow */
+
+.education-card,
+.project-card,
+.experience-card,
+.certificate-card {
+    overflow-wrap: anywhere;
+}
